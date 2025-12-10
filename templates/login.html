@@ -1,0 +1,43 @@
+<!-- {% load static %} -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>login</title>
+    
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/index.css' %}">
+  </head>
+  <body>
+    <div class="signup-login">
+      <div class="signup-box">
+        <form method="post">
+          {%csrf_token%}
+          <div class="heading">Login</div>
+          <div class="line"></div>
+          <div class="field">
+            <b>Username</b>
+            <input type="text" name="fnm" required class="inp" placeholder="Enter username" />
+          </div>
+          <!-- <div class="field">
+            <b>Email:</b>
+            <input type="email" required class="inp" name="email">
+          </div> -->
+          <div class="field">
+            <b>Passwords</b>
+            <input type="password" required class="inp" name="pwd">
+          </div>
+          <div class="field">
+            <input type="submit" class="sumbit_btn" value="Signup">
+          </div>
+        </form>
+        <div class="field">
+            <b style="margin-left: 83px;">Dont Have an Account</b>
+            <br>
+       <a class="anc" href="{% url 'signup' %}">Create an account</a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

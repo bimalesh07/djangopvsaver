@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo Page</title>
+    <link rel="stylesheet" href="{% static 'css/index.css' %}" />
+    <script
+      src="https://kit.fontawesome.com/f447a6469e.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+  <body>
+    <div class="signup-login">
+      <div><h1>Hello {{ user.username }}</h1></div>
+
+      <div class="signup-box">
+        <div class="heading">Get Things Done</div>
+
+        <form method="post">
+          {% csrf_token %}
+          <input
+            type="text"
+            name="title"
+            required
+            class="inp"
+            placeholder="Add today's Task"
+            value="{{todo.title}}"
+            
+          />
+          <input type="submit" class="sumbit_btn" value="Update" />
+        </form>
+      </div>
+    </div>
+  </body>
+</html>
+
+
+
+ 
